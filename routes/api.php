@@ -26,5 +26,7 @@ Route::group(['prefix'=>'v1/auth/'], function(){
 
 Route::post('/odoo/quotation', [OdooController::class, 'createQuotation'])
     ->middleware('throttle:60,1');
-
+    
+Route::post('/scm/entities', [\App\Http\Controllers\Api\ScmEntityController::class, 'store'])
+    ->middleware(\App\Http\Middleware\VerifyOdooApiKey::class);
 
