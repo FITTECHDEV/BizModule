@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
@@ -37,13 +36,20 @@ return [
         'tenant' => env('AZURE_TENANT_ID', 'common'), // Optional, use 'common' for multi-tenant or specific tenant ID
     ],
 
-     'dbinvoices' => [
-    'base_url' => env('DBINVOICES_BASE_URL', 'https://dbinvoices.com'),
-    'api_key'  => env('DBINVOICES_API_KEY'),
+    'dbinvoices' => [
+        'base_url' => env('DBINVOICES_BASE_URL', 'https://dbinvoices.com'),
+        'api_key' => env('DBINVOICES_API_KEY'),
     ],
 
-'odoo' => [
+    'odoo' => [
         'api_key' => env('ODOO_API_KEY'),
+        'jobs_key' => env('ODOO_JOBS_KEY'), // <- new
+        'webhook_url' => env('ODOO_WEBHOOK_URL', 'https://erpuat.freightintime.net'),
+        'webhook_key' => env('ODOO_WEBHOOK_KEY'),
     ],
 
+    'scm' => [
+        'connection' => env('SCM_DB_CONNECTION', 'sqlsrv'),
+        'entity_procedure' => env('SCM_ENTITY_PROCEDURE', 'dbo.sp_Odoo_SCM_EntityCreation'),
+    ],
 ];

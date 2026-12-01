@@ -1671,7 +1671,7 @@ Route::middleware(['auth', 'can:view-quotation'])->group(function () {
         App\Http\Controllers\ContractTemplateController::class,
         'listContracts',
     ])->name('quotation.contract-template.list');
-    
+
     Route::prefix('contracts')
         ->name('contracts.')
         ->group(function () {
@@ -2012,6 +2012,9 @@ Route::get('/debug-import-data', function () {
 // Webhook route (public - no auth)
 Route::post('/webhooks/jimi/notifications', [JimiWebhookController::class, 'receiveNotification']);
 
+Route::get('/integrations/odoo/jobs/available', [TrackerController::class, 'getAvailableJobs'])
+    ->middleware(\App\Http\Middleware\VerifyOdooKey::class);
+
 // Tracker routes (authenticated)
 Route::middleware(['auth'])
     ->prefix('tracker')
@@ -2071,6 +2074,8 @@ Route::middleware(['auth'])
             'notifications.map-to-trip',
         );
     });
+
+
 
 // // Temporary redirect - forwards notifications from production to UAT
 // Route::post('/webhooks/jimi/notifications', function (Request $request) {
