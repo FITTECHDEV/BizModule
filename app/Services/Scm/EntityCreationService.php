@@ -4,6 +4,7 @@ namespace App\Services\Scm;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use PDO;
 use RuntimeException;
 
 class EntityCreationService
@@ -28,18 +29,34 @@ class EntityCreationService
 
         Log::info('SCM entity creation: request', ['input' => $input]);
 
-        // NOCOUNT stops row-count messages from becoming extra result sets.
-        $rows = DB::connection(config('services.scm.connection'))->select(
-            "SET NOCOUNT ON;
-             DECLARE @out NVARCHAR(MAX);
-             EXEC {$procedure} @InputJson = ?, @OutputJson = @out OUTPUT;
-             SELECT @out AS output_json;",
-            [json_encode($input, JSON_THROW_ON_ERROR)]
-        );
+        // TRY/CATCH hands back the real SQL error instead of an empty output.
+        $sql = "SET NOCOUNT ON;
+                DECLARE @out NVARCHAR(MAX);
+                BEGIN TRY
+                    EXEC {$procedure} @InputJson = ?, @OutputJson = @out OUTPUT;
+                    SELECT @out AS output_json, CAST(NULL AS NVARCHAR(MAX)) AS sql_error;
+                END TRY
+                BEGIN CATCH
+                    SELECT @out AS output_json,
+                           CONCAT(ERROR_NUMBER(), ' | line ', ERROR_LINE(), ' | ', ERROR_PROCEDURE(), ' | ', ERROR_MESSAGE()) AS sql_error;
+                END CATCH";
 
-        $outputJson = $rows[0]->output_json ?? null;
+        $pdo = DB::connection(config('services.scm.connection'))->getPdo();
+        $statement = $pdo->prepare($sql);
+        $statement->execute([json_encode($input, JSON_THROW_ON_ERROR)]);
+
+        // NOCOUNT only hides row counts. Any SELECT inside the SP is still a result set, and it would
+        // come before ours, so read every result set until the one that carries output_json.
+        [$outputJson, $sqlError] = $this->findOutput($statement);
+
+        if ($sqlError !== null) {
+            Log::error('SCM entity creation: SQL error inside the procedure', ['sql_error' => $sqlError]);
+        }
+
         if ($outputJson === null) {
-            throw new RuntimeException('SCM procedure returned no output');
+            throw new RuntimeException(
+                'SCM procedure returned no output' . ($sqlError !== null ? ' (' . $sqlError . ')' : '')
+            );
         }
 
         Log::info('SCM entity creation: response', ['output' => $outputJson]);
@@ -56,5 +73,29 @@ class EntityCreationService
                 'vendor_id' => $output['VendorID'] ?? null,
             ],
         ];
+    }
+
+    /**
+     * @return array{0: string|null, 1: string|null} [output_json, sql_error]
+     */
+    private function findOutput(\PDOStatement $statement): array
+    {
+        $outputJson = null;
+        $sqlError = null;
+
+        do {
+            if ($statement->columnCount() === 0) {
+                continue;
+            }
+            foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                if (array_key_exists('output_json', $row)) {
+                    $outputJson = $row['output_json'];
+                    $sqlError = $row['sql_error'] ?? null;
+                    break 2;
+                }
+            }
+        } while ($statement->nextRowset());
+
+        return [$outputJson, $sqlError];
     }
 }
