@@ -6,8 +6,8 @@ use Illuminate\Console\Command;
 use App\Models\KRABillingHeader;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\DB;
 use DateTime;
+use Throwable;
 
 class EtimsInvoices extends Command
 {
@@ -21,36 +21,65 @@ class EtimsInvoices extends Command
 
     public function handle()
     {
-        //Log::notice("KRA push running");
-
         $invoiceId = $this->argument('invoiceId');
-        $pendingInvoices = $this->fetchPendingInvoices($invoiceId);
 
-        // if ($pendingInvoices->isEmpty()) {
-        //     Log::info("No pending invoices found123.");
-        //     return 0;
-        // }
+        try {
+            $pendingInvoices = $this->fetchPendingInvoices($invoiceId);
+        } catch (Throwable $e) {
+            Log::error('[EtimsInvoices] Failed to fetch pending invoices', [
+                'invoice_id_argument' => $invoiceId ?? 'all',
+                'exception'           => $e->getMessage(),
+                'trace'               => $e->getTraceAsString(),
+            ]);
+            return 1;
+        }
+
+        if ($pendingInvoices->isEmpty()) {
+            return 0;
+        }
+
+        $successCount = 0;
+        $failureCount = 0;
 
         foreach ($pendingInvoices as $invoice) {
             $jsonData = json_decode($invoice->KRAJsonFile, true);
 
-            if ($jsonData) {
-                $this->submitToApi($invoice, $jsonData);
-            } else {
-                Log::error("Failed to decode JSON data for invoice ID: {$invoice->ID}");
+            if (!$jsonData) {
+                $failureCount++;
+                Log::error('[EtimsInvoices] Failed to decode KRAJsonFile', [
+                    'invoice_id'  => $invoice->ID,
+                    'doc_no'      => $invoice->DocNo ?? null,
+                    'json_error'  => json_last_error_msg(),
+                ]);
+                continue;
+            }
+
+            try {
+                $result = $this->submitToApi($invoice, $jsonData);
+                $result ? $successCount++ : $failureCount++;
+            } catch (Throwable $e) {
+                $failureCount++;
+                Log::error('[EtimsInvoices] Unexpected exception while submitting invoice', [
+                    'invoice_id' => $invoice->ID,
+                    'doc_no'     => $invoice->DocNo ?? null,
+                    'exception'  => $e->getMessage(),
+                    'trace'      => $e->getTraceAsString(),
+                ]);
             }
         }
 
-        // Log::notice("KRA push completed");
+        // Single summary log only when there was at least one success
+        if ($successCount > 0) {
+            Log::info('[EtimsInvoices] Command finished', [
+                'total'   => $pendingInvoices->count(),
+                'success' => $successCount,
+                'failed'  => $failureCount,
+            ]);
+        }
+
         return 0;
     }
 
-    /**
-     * Fetch pending invoices.
-     *
-     * @param int|null $invoiceId
-     * @return \Illuminate\Database\Eloquent\Collection
-     */
     protected function fetchPendingInvoices($invoiceId = null)
     {
         $query = KRABillingHeader::nolock()
@@ -66,76 +95,106 @@ class EtimsInvoices extends Command
         return $query->get();
     }
 
-    /**
-     * Submit invoice data to the KRA API.
-     *
-     * @param \App\Models\KRABillingHeader $invoice
-     * @param array $jsonData
-     * @return void
-     */
     protected function submitToApi($invoice, $jsonData)
     {
         $baseUrl = rtrim(env('KRA_BASE_URL'), '/');
-        $url = "{$baseUrl}/invoices";
+        $url     = "{$baseUrl}/invoices";
 
-        $response = Http::withBasicAuth(env('KRA_USERNAME'), env('KRA_PASSWORD'))
-            ->post($url, $jsonData);
+        try {
+            $response = Http::withBasicAuth(env('KRA_USERNAME'), env('KRA_PASSWORD'))
+                ->timeout(600)
+                ->post($url, $jsonData);
+        } catch (Throwable $e) {
+            Log::error('[EtimsInvoices] HTTP request threw exception', [
+                'invoice_id' => $invoice->ID,
+                'doc_no'     => $invoice->DocNo ?? null,
+                'url'        => $url,
+                'exception'  => $e->getMessage(),
+            ]);
+            return false;
+        }
 
+        $rawBody      = $response->body();
         $responseData = $response->json();
-        Log::notice("Processing: " . $invoice->DocNo);
 
-        if (!$response->ok() || $response->status() != 200) {
-            $this->handleFailedSubmission($invoice, $responseData, $response->body());
-        } else {
-            $this->handleSuccessfulSubmission($invoice, $responseData);
+        if (!$response->ok() || $response->status() !== 200) {
+            $this->handleFailedSubmission($invoice, $responseData, $rawBody);
+            return false;
+        }
+
+        if (!is_array($responseData) || !isset($responseData['data'])) {
+            $this->handleFailedSubmission($invoice, $responseData ?? [], $rawBody);
+            return false;
+        }
+
+        $this->handleSuccessfulSubmission($invoice, $responseData);
+        return true;
+    }
+
+    protected function handleSuccessfulSubmission($invoice, $responseData)
+    {
+        try {
+            $scuReceiptDate = $responseData['data']['scuReceiptDate'] ?? null;
+            $formattedDate  = null;
+
+            if ($scuReceiptDate) {
+                $parsed = DateTime::createFromFormat('YmdHis', $scuReceiptDate);
+                if ($parsed !== false) {
+                    $formattedDate = $parsed->format('Y-m-d H:i:s');
+                }
+            }
+
+            KRABillingHeader::where('ID', $invoice->ID)->update([
+                'DocStatus'          => 'Submitted',
+                'KRAInvoiceNo'       => $responseData['data']['invoiceNo']              ?? null,
+                'KRASerialNo'        => $responseData['data']['scdcId']                 ?? null,
+                'KRAQRCode'          => $responseData['data']['invoiceVerificationUrl'] ?? null,
+                'KRAInternalData'    => $responseData['data']['internalData']           ?? null,
+                'KRASignature'       => $responseData['data']['signature']              ?? null,
+                'KRAScuReceiptDate'  => $formattedDate,
+                'KRAScuReceiptNo'    => $responseData['data']['scuReceiptNo']           ?? null,
+                'SubmissionStatus'   => $responseData['message']                        ?? null,
+            ]);
+
+            Log::info('[EtimsInvoices] Invoice submitted successfully', [
+                'invoice_id'     => $invoice->ID,
+                'doc_no'         => $invoice->DocNo ?? null,
+                'kra_invoice_no' => $responseData['data']['invoiceNo']    ?? null,
+                'scdc_id'        => $responseData['data']['scdcId']       ?? null,
+                'scu_receipt_no' => $responseData['data']['scuReceiptNo'] ?? null,
+            ]);
+        } catch (Throwable $e) {
+            Log::error('[EtimsInvoices] Failed to persist successful submission', [
+                'invoice_id' => $invoice->ID,
+                'doc_no'     => $invoice->DocNo ?? null,
+                'exception'  => $e->getMessage(),
+            ]);
         }
     }
 
-    /**
-     * Handle successful API submission.
-     *
-     * @param \App\Models\KRABillingHeader $invoice
-     * @param array $responseData
-     * @return void
-     */
-    protected function handleSuccessfulSubmission($invoice, $responseData)
-    {
-        // Convert the scuReceiptDate
-        $scuReceiptDate = $responseData['data']['scuReceiptDate'];
-        $formattedDate = DateTime::createFromFormat('YmdHis', $scuReceiptDate)->format('Y-m-d H:i:s');
-
-        // Update the database with the formatted date
-        KRABillingHeader::where('ID', $invoice->ID)->update([
-            'DocStatus' => 'Submitted',
-            'KRAInvoiceNo' => $responseData['data']['invoiceNo'],
-            'KRASerialNo' => $responseData['data']['scdcId'],
-            'KRAQRCode' => $responseData['data']['invoiceVerificationUrl'],
-            'KRAInternalData' => $responseData['data']['internalData'],
-            'KRASignature' => $responseData['data']['signature'],
-            'KRAScuReceiptDate' => $formattedDate,
-            'KRAScuReceiptNo' => $responseData['data']['scuReceiptNo'],
-            'SubmissionStatus' => $responseData['message'],
-        ]);
-
-        Log::info("Invoice ID: {$invoice->ID} submitted successfully.");
-    }
-
-
-    /**
-     * Handle failed API submission.
-     *
-     * @param \App\Models\KRABillingHeader $invoice
-     * @param array $responseData
-     * @param string $responseBody
-     * @return void
-     */
     protected function handleFailedSubmission($invoice, $responseData, $responseBody)
     {
-        KRABillingHeader::where('ID', $invoice->ID)->update([
-            'DocStatus' => $responseData['statusCode'] ?? 'Error',
-            'SubmissionStatus' => $responseData['message'] ?? 'Unknown error',
-        ]);
+        $statusCode = $responseData['statusCode'] ?? 'Error';
+        $message    = $responseData['message']    ?? 'Unknown error';
 
-        Log::error("Failed to submit invoice ID: {$invoice->ID}. Response: " . $responseBody);
+        try {
+            KRABillingHeader::where('ID', $invoice->ID)->update([
+                'DocStatus'        => $statusCode,
+                'SubmissionStatus' => $message,
+            ]);
+        } catch (Throwable $e) {
+            Log::error('[EtimsInvoices] Failed to persist failed submission', [
+                'invoice_id' => $invoice->ID,
+                'doc_no'     => $invoice->DocNo ?? null,
+                'exception'  => $e->getMessage(),
+            ]);
+        }
+
+        Log::error('[EtimsInvoices] Invoice submission failed', [
+            'invoice_id'  => $invoice->ID,
+            'doc_no'      => $invoice->DocNo ?? null,
+            'status_code' => $statusCode,
+            'message'     => $message,
+        ]);
     }
 }

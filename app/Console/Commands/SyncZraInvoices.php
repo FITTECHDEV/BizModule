@@ -15,7 +15,7 @@ class SyncZraInvoices extends Command
                             {--limit=50 : Max number of invoices to sync in a single run (safety cap)}
                             {--dry-run : Fetch invoice JSON via SP but do not POST to DBInvoices or call the response SP}';
 
-    protected $description = 'Sync invoices with DocStatus = Pending ZRA Int. to DBInvoices for ZRA smart invoicing';
+    protected $description = 'Sync invoices with DocStatus = Pending RA Int. to DBInvoices for ZRA smart invoicing';
 
     /** Cache keys for the DBInvoices bearer token — shared with SyncZraItems, so a login
      *  from either command benefits the other and avoids duplicate logins. */
@@ -23,121 +23,121 @@ class SyncZraInvoices extends Command
     protected string $clientIdCacheKey = 'dbinvoices_client_id';
 
     public function handle(): int
-{
-    $limit = (int) $this->option('limit');
-    $dryRun = (bool) $this->option('dry-run');
+    {
+        $limit = (int) $this->option('limit');
+        $dryRun = (bool) $this->option('dry-run');
 
-    $this->info("Starting ZRA invoice sync (limit={$limit}, dry-run=" . ($dryRun ? 'yes' : 'no') . ')');
-    Log::info('zra:sync-invoices starting', ['limit' => $limit, 'dry_run' => $dryRun]);
+        $this->info("Starting ZRA invoice sync (limit={$limit}, dry-run=" . ($dryRun ? 'yes' : 'no') . ')');
+        Log::info('zra:sync-invoices starting', ['limit' => $limit, 'dry_run' => $dryRun]);
 
-    $invoiceIds = $this->fetchPendingInvoiceIds($limit);
+        $invoiceIds = $this->fetchPendingInvoiceIds($limit);
 
-    if (empty($invoiceIds)) {
-        $this->info('No invoices with DocStatus = Pending ZRA Int. found.');
-        Log::info('zra:sync-invoices: no pending invoices found');
-        return self::SUCCESS;
-    }
-
-    $this->info('Found ' . count($invoiceIds) . ' pending invoice(s).');
-    Log::info('zra:sync-invoices: pending invoice ids fetched', ['count' => count($invoiceIds), 'ids' => $invoiceIds]);
-
-    $synced = 0;
-    $failed = 0;
-
-    foreach ($invoiceIds as $i => $invoiceId) {
-        $generated = $this->fetchInvoiceSubmissionJson($invoiceId);
-
-        if ($generated === null) {
-            // Data-specific failure on this one invoice (e.g. sp_ZRA_ARIntegration
-            // returned 'Failed', or the JSON it produced didn't parse). Other invoices
-            // in this batch are independent records, so we log and move on rather than
-            // aborting the whole run.
-            $failed++;
-            continue;
+        if (empty($invoiceIds)) {
+            $this->info('No invoices with DocStatus = Pending RA Int. found.');
+            Log::info('zra:sync-invoices: no pending invoices found');
+            return self::SUCCESS;
         }
 
-        $invoiceRef = $generated['submissionJson']['cisInvcNo'] ?? 'unknown';
+        $this->info('Found ' . count($invoiceIds) . ' pending invoice(s).');
+        Log::info('zra:sync-invoices: pending invoice ids fetched', ['count' => count($invoiceIds), 'ids' => $invoiceIds]);
 
-        $this->line("[{$i}] invoice_id={$invoiceId} cisInvcNo={$invoiceRef}");
-        Log::info('zra:sync-invoices: generated submission JSON', [
-            'invoice_id' => $invoiceId,
-            'cisInvcNo' => $invoiceRef,
-            'submission_json' => $generated['submissionJson'],
-        ]);
+        $synced = 0;
+        $failed = 0;
 
-        if ($dryRun) {
-            $this->line('  (dry-run) skipping API push and response SP');
-            Log::info('zra:sync-invoices: dry-run, skipping push and response SP', [
-                'invoice_id' => $invoiceId,
-            ]);
-            continue;
-        }
+        foreach ($invoiceIds as $i => $invoiceId) {
+            $generated = $this->fetchInvoiceSubmissionJson($invoiceId);
 
-        try {
-            $response = $this->pushInvoiceToDbInvoices($generated['submissionJson']);
-        } catch (\Throwable $e) {
-            $failed++;
-            Log::error('ZRA invoice sync: DBInvoices push failed', [
+            if ($generated === null) {
+                // Data-specific failure on this one invoice (e.g. sp_ZRA_ARIntegration
+                // returned 'Failed', or the JSON it produced didn't parse). Other invoices
+                // in this batch are independent records, so we log and move on rather than
+                // aborting the whole run.
+                $failed++;
+                continue;
+            }
+
+            $invoiceRef = $generated['submissionJson']['cisInvcNo'] ?? 'unknown';
+
+            $this->line("[{$i}] invoice_id={$invoiceId} cisInvcNo={$invoiceRef}");
+            Log::info('zra:sync-invoices: generated submission JSON', [
                 'invoice_id' => $invoiceId,
                 'cisInvcNo' => $invoiceRef,
-                'error' => $e->getMessage(),
+                'submission_json' => $generated['submissionJson'],
             ]);
-            $this->error("  Failed to push {$invoiceRef}: {$e->getMessage()}");
-            $this->markInvoiceFailed($invoiceId, $e->getMessage());
-            // Push failures are more likely systemic (auth, network, DBInvoices down)
-            // than data-specific, so stop the whole run rather than burning through
-            // the rest of the batch against a broken connection.
-            break;
-        }
 
-        Log::info('zra:sync-invoices: pushed invoice to DBInvoices', [
-            'invoice_id' => $invoiceId,
-            'cisInvcNo' => $invoiceRef,
-            'dbinvoices_id' => $response['data']['id'] ?? null,
-        ]);
+            if ($dryRun) {
+                $this->line('  (dry-run) skipping API push and response SP');
+                Log::info('zra:sync-invoices: dry-run, skipping push and response SP', [
+                    'invoice_id' => $invoiceId,
+                ]);
+                continue;
+            }
 
-        $updateResult = $this->markInvoiceSynced($response);
+            try {
+                $response = $this->pushInvoiceToDbInvoices($generated['submissionJson']);
+            } catch (\Throwable $e) {
+                $failed++;
+                Log::error('ZRA invoice sync: DBInvoices push failed', [
+                    'invoice_id' => $invoiceId,
+                    'cisInvcNo' => $invoiceRef,
+                    'error' => $e->getMessage(),
+                ]);
+                $this->error("  Failed to push {$invoiceRef}: {$e->getMessage()}");
+                $this->markInvoiceFailed($invoiceId, $e->getMessage());
+                // Push failures are more likely systemic (auth, network, DBInvoices down)
+                // than data-specific, so stop the whole run rather than burning through
+                // the rest of the batch against a broken connection.
+                break;
+            }
 
-        // Treat @Remark = 'Success' as authoritative — it's what actually came back
-        // clean here. @Status vocabulary from this SP isn't fully confirmed yet
-        // (seen: 'Completed' on ZMR2600005, 'Subitted' — likely a typo for
-        // 'Submitted' — on ZMR2600003), so it's kept only as a secondary signal.
-        $statusNormalized = strtolower(trim((string) $updateResult['status']));
-        $remarkNormalized = strtolower(trim((string) $updateResult['remark']));
-
-        $looksSuccessful = $remarkNormalized === 'success'
-            || in_array($statusNormalized, ['completed', 'submitted', 'subitted', 'success', 'sucess', 'succes'], true);
-
-        if (! $looksSuccessful) {
-            $failed++;
-            Log::error('ZRA invoice sync: sp_ZRA_ARIntegration_Response failed', [
+            Log::info('zra:sync-invoices: pushed invoice to DBInvoices', [
                 'invoice_id' => $invoiceId,
                 'cisInvcNo' => $invoiceRef,
-                'status' => $updateResult['status'],
-                'remark' => $updateResult['remark'],
+                'dbinvoices_id' => $response['data']['id'] ?? null,
             ]);
-            $this->error("  Response SP failed for {$invoiceRef}: {$updateResult['remark']}");
-            $this->markInvoiceFailed($invoiceId, $updateResult['remark']);
-            continue;
+
+            $updateResult = $this->markInvoiceSynced($response);
+
+            // Treat @Remark = 'Success' as authoritative — it's what actually came back
+            // clean here. @Status vocabulary from this SP isn't fully confirmed yet
+            // (seen: 'Completed' on ZMR2600005, 'Subitted' — likely a typo for
+            // 'Submitted' — on ZMR2600003), so it's kept only as a secondary signal.
+            $statusNormalized = strtolower(trim((string) $updateResult['status']));
+            $remarkNormalized = strtolower(trim((string) $updateResult['remark']));
+
+            $looksSuccessful = $remarkNormalized === 'success'
+                || in_array($statusNormalized, ['completed', 'submitted', 'subitted', 'success', 'sucess', 'succes'], true);
+
+            if (! $looksSuccessful) {
+                $failed++;
+                Log::error('ZRA invoice sync: sp_ZRA_ARIntegration_Response failed', [
+                    'invoice_id' => $invoiceId,
+                    'cisInvcNo' => $invoiceRef,
+                    'status' => $updateResult['status'],
+                    'remark' => $updateResult['remark'],
+                ]);
+                $this->error("  Response SP failed for {$invoiceRef}: {$updateResult['remark']}");
+                $this->markInvoiceFailed($invoiceId, $updateResult['remark']);
+                continue;
+            }
+
+            $synced++;
+            $this->info("  Synced {$invoiceRef} -> DBInvoices id={$response['data']['id']}");
+            Log::info('zra:sync-invoices: marked invoice synced', [
+                'invoice_id' => $invoiceId,
+                'cisInvcNo' => $invoiceRef,
+                'dbinvoices_id' => $response['data']['id'] ?? null,
+            ]);
         }
 
-        $synced++;
-        $this->info("  Synced {$invoiceRef} -> DBInvoices id={$response['data']['id']}");
-        Log::info('zra:sync-invoices: marked invoice synced', [
-            'invoice_id' => $invoiceId,
-            'cisInvcNo' => $invoiceRef,
-            'dbinvoices_id' => $response['data']['id'] ?? null,
-        ]);
+        $this->info("Done. Synced={$synced} Failed={$failed}");
+        Log::info('zra:sync-invoices finished', ['synced' => $synced, 'failed' => $failed]);
+
+        return $failed > 0 ? self::FAILURE : self::SUCCESS;
     }
-
-    $this->info("Done. Synced={$synced} Failed={$failed}");
-    Log::info('zra:sync-invoices finished', ['synced' => $synced, 'failed' => $failed]);
-
-    return $failed > 0 ? self::FAILURE : self::SUCCESS;
-}
 
     /**
-     * Fetches a batch of invoice IDs (as strings) with DocStatus = 'Pending ZRA Int.'
+     * Fetches a batch of invoice IDs (as strings) with DocStatus = 'Pending RA Int.'
      */
     protected function fetchPendingInvoiceIds(int $limit): array
     {
@@ -191,7 +191,7 @@ class SyncZraInvoices extends Command
             // drain rowsets
         } while ($stmt->nextRowset());
 
-        // NOTE: success here is the literal string 'Pending ZRA Int.', not 'Success'.
+        // NOTE: success here is the literal string 'Pending RA Int.', not 'Success'.
         // Only 'Failed' indicates an actual error from this SP.
         if (strcasecmp(trim((string) $status), 'Failed') === 0) {
             Log::error('sp_ZRA_ARIntegration returned Failed', [
@@ -339,24 +339,78 @@ class SyncZraInvoices extends Command
     }
 
     /**
-     * Marks an invoice as Failed on Bill_BillingDocumentHeader. Called whenever we
-     * can't get it successfully through to DBInvoices — either the HTTP push itself
-     * failed, or sp_ZRA_ARIntegration_Response came back with a non-success status.
-     * Without this, a failed invoice just stays at 'Pending ZRA Int.' (or whatever
-     * DocStatus it was already in) and gets silently re-picked-up (and re-fails) on
-     * every subsequent run.
+     * Marks an invoice as Failed on Bill_BillingDocumentHeader and records a short,
+     * readable reason in IntgrationRemark (the success path fills this column via
+     * sp_ZRA_ARIntegration_Response; failures never reach that SP, so we write it here).
+     * Without the status change, a failed invoice would stay at 'Pending RA Int.' and
+     * get silently re-picked-up (and re-fail) on every subsequent run.
      */
     protected function markInvoiceFailed(string $invoiceId, ?string $remark = null): void
     {
+        $remark = $this->extractFailureRemark($remark);
+
         DB::update(
-            'UPDATE Bill_BillingDocumentHeader SET DocStatus = ? WHERE Id = ?',
-            ['Failed', $invoiceId]
+            'UPDATE Bill_BillingDocumentHeader SET DocStatus = ?, IntgrationRemark = ? WHERE Id = ?',
+            ['Failed', $remark, $invoiceId]
         );
 
         Log::warning('zra:sync-invoices: DocStatus set to Failed', [
             'invoice_id' => $invoiceId,
             'remark' => $remark,
         ]);
+    }
+
+    /**
+     * Reduces a failure message to the short, useful part.
+     *
+     * DBInvoices validation errors like
+     *   "DBInvoices invoices/save returned HTTP 422: {... resultMsg: "Request parameter error:
+     *    Validation error for fields: [ 'custTpin': Must be a valid TPIN. rejected value: [9110039414]]]" ...}"
+     * become
+     *   "custTpin: Must be a valid TPIN. Rejected value: 9110039414"
+     *
+     * Anything that doesn't match that shape falls back to the raw message (with the
+     * generic "Request parameter error" boilerplate removed), truncated to fit the column.
+     */
+    protected function extractFailureRemark(?string $remark): string
+    {
+        $remark = trim((string) $remark);
+        $message = $remark;
+
+        // If the message embeds a JSON body (HTTP errors), pull the human message out of it.
+        if (preg_match('/\{.*\}\s*$/s', $remark, $m)) {
+            $json = json_decode($m[0], true);
+
+            if (is_array($json)) {
+                $message = $json['data']['response']['resultMsg']
+                    ?? $json['message']
+                    ?? $remark;
+            }
+        }
+
+        // Condense "'field': <reason>. rejected value: [value]" entries.
+        if (preg_match_all(
+            "/'(\w+)':\s*(.+?)\.?\s*rejected value:\s*\[([^\]]*)\]/i",
+            $message,
+            $matches,
+            PREG_SET_ORDER
+        )) {
+            $parts = array_map(
+                fn ($m) => "{$m[1]}: " . trim($m[2]) . ". Rejected value: " . trim($m[3]),
+                $matches
+            );
+
+            $message = implode('; ', $parts);
+        } else {
+            $message = trim(preg_replace(
+                '/^Request parameter error:\s*(Validation error for fields:\s*)?/i',
+                '',
+                $message
+            ));
+        }
+
+        // Adjust 500 to match the IntgrationRemark column length.
+        return mb_substr($message, 0, 500);
     }
 
     /**
