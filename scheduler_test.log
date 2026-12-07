@@ -1,0 +1,3363 @@
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T12:50:03+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T12:55:03+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T13:00:03+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T13:05:03+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T13:10:03+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T13:15:03+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T13:20:03+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T13:25:03+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T13:30:03+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T13:35:03+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T13:40:02+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+No scheduled commands are ready to run.
+===== SCHEDULER DIAGNOSTICS ===== 
+freightintime\fiterpuser
+PHP 8.1.23 (cli) (built: Sep  1 2023 17:31:00) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.1.23, Copyright (c) Zend Technologies
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+gd
+gmp
+hash
+iconv
+imap
+json
+ldap
+libxml
+mailparse
+mbstring
+mysqli
+mysqlnd
+odbc
+openssl
+pcre
+PDO
+pdo_mysql
+PDO_ODBC
+pdo_pgsql
+pdo_sqlsrv
+pgsql
+Phar
+readline
+Reflection
+session
+SimpleXML
+soap
+SPL
+sqlsrv
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+xsl
+zip
+zlib
+
+[Zend Modules]
+
+===== END DIAGNOSTICS ===== 
+[2026-12-07T13:45:07+03:00] Running scheduled command: "C:\php-8.1.23-Win32-vs16-x64\php.exe" "artisan" zra:sync-invoices > "NUL" 2>&1

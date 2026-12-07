@@ -103,7 +103,7 @@
         <div class="row">
 
             <!-- Client Party System -->
-            <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-3">
+            <!-- <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-3">
                 <a href="/client-party?my_request=true" style="text-decoration: none; color: inherit;">
                     <div class="d-flex h-100 flex-column card card-widget widget-user shadow service-card">
                         <div class="widget-user-header bg-primary">
@@ -136,7 +136,7 @@
                         </div>
                     </div>
                 </a>
-            </div>
+            </div> -->
 
             <!-- TIMS Integration -->
             @if (Auth::user()->can('tims-access'))
