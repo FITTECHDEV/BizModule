@@ -160,27 +160,125 @@ class ZraController extends Controller
         }
     }
 
-    // ── Re-trigger ────────────────────────────────────────────────
-    public function reTrigger(string $docNo)
-    {
-        try {
-            Log::info('[ZRA] reTrigger() initiated', ['DocNo' => $docNo]);
+// ── Re-trigger ────────────────────────────────────────────────
+// Calls sp_ARAP_ReTrigger, which deletes the invoice and rebuilds it from FITSCM via
+// sp_ARAP_InvoiceValidation. On success the invoice is back at 'Pending RA Int.' and
+// zra:sync-invoices builds a fresh JSON and pushes it on its next run.
 
-            $result = DB::select('SET NOCOUNT ON; EXEC sp_ZRA_ReTrigger ?', [$docNo]);
+public function reTrigger(string $docNo)
+{
+    try {
+        Log::info('[ZRA] reTrigger() initiated', ['DocNo' => $docNo]);
 
-            Log::info('[ZRA] reTrigger() OK', [
-                'DocNo'  => $docNo,
-                'result' => $result,
-            ]);
+        $invoice = DB::table('Bill_BillingDocumentHeader')
+            ->where('DocNo', $docNo)
+            ->where(function ($q) {
+                $q->whereNull('IsDeleted')->orWhere('IsDeleted', 0);
+            })
+            ->first(['Id', 'DocStatus']);
 
-            return response()->json($result);
-        } catch (\Exception $e) {
-            Log::error('[ZRA] reTrigger() failed', [
-                'DocNo'   => $docNo,
-                'message' => $e->getMessage(),
-                'trace'   => $e->getTraceAsString(),
-            ]);
-            return response()->json(['error' => 'Re-trigger failed.'], 500);
+        if (! $invoice) {
+            return response()->json([[
+                'Status'        => 'Failed',
+                'Status_Remark' => "Invoice {$docNo} not found.",
+            ]]);
         }
+
+        // The SP deletes and rebuilds the invoice, so only allow Failed invoices.
+        if (stripos((string) $invoice->DocStatus, 'failed') === false) {
+            return response()->json([[
+                'Status'        => 'Failed',
+                'Status_Remark' => "Only Failed invoices can be re-triggered. Current status: {$invoice->DocStatus}",
+            ]]);
+        }
+
+        $pdo  = DB::connection()->getPdo();
+        $stmt = $pdo->prepare('
+            SET NOCOUNT ON;
+            DECLARE @Output nvarchar(max);
+            EXEC dbo.sp_ARAP_ReTrigger @InvoiceID = ?, @Output = @Output OUTPUT;
+            SELECT @Output AS SpOutput;
+        ');
+        $stmt->execute([(string) $invoice->Id]);
+
+        // Walk every rowset and pick the one carrying SELECT @Output.
+        $output = null;
+        do {
+            if ($stmt->columnCount() > 0) {
+                foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $row) {
+                    if (array_key_exists('SpOutput', $row)) {
+                        $output = $row['SpOutput'];
+                    }
+                }
+            }
+        } while ($stmt->nextRowset());
+
+        Log::info('[ZRA] reTrigger() raw SP output', ['DocNo' => $docNo, 'output' => $output]);
+
+        // Shape: {"Status":"Success|Failed","Remarks":[{"Remark":"..."}]}
+        $decoded = json_decode((string) $output, true);
+
+        if (! is_array($decoded) || ! isset($decoded['Status'])) {
+            Log::error('[ZRA] reTrigger() unexpected SP output', ['DocNo' => $docNo, 'output' => $output]);
+
+            return response()->json([[
+                'Status'        => 'Failed',
+                'Status_Remark' => 'Unexpected response from sp_ARAP_ReTrigger. Check the logs.',
+            ]]);
+        }
+
+        $remarks = collect($decoded['Remarks'] ?? [])
+            ->pluck('Remark')
+            ->filter()
+            ->implode('; ');
+
+        // Confirm against the database (the rebuilt invoice keeps the same Id).
+        $afterStatus = DB::table('Bill_BillingDocumentHeader')
+            ->where('Id', $invoice->Id)
+            ->value('DocStatus');
+
+        if (strcasecmp((string) $decoded['Status'], 'Success') === 0) {
+            if (strcasecmp(trim((string) $afterStatus), 'Pending RA Int.') === 0) {
+                $result = [[
+                    'Status'        => 'Success',
+                    'Status_Remark' => 'Queued for the next sync run.',
+                ]];
+            } else {
+                Log::error('[ZRA] reTrigger() SP reported Success but status is unexpected', [
+                    'DocNo' => $docNo, 'DocStatus' => $afterStatus,
+                ]);
+                $result = [[
+                    'Status'        => 'Failed',
+                    'Status_Remark' => 'Re-trigger reported success but the invoice status is "'
+                        . ($afterStatus ?? 'missing') . '". Contact IT.',
+                ]];
+            }
+        } else {
+            $remark = $remarks !== '' ? $remarks : 'Re-trigger failed.';
+
+            if ($afterStatus === null) {
+                Log::error('[ZRA] reTrigger() invoice missing after failed re-trigger', [
+                    'DocNo' => $docNo, 'remarks' => $remarks,
+                ]);
+                $remark .= ' (The invoice is no longer listed here. Contact IT.)';
+            }
+
+            $result = [['Status' => 'Failed', 'Status_Remark' => $remark]];
+        }
+
+        Log::info('[ZRA] reTrigger() done', ['DocNo' => $docNo, 'result' => $result]);
+
+        return response()->json($result);
+    } catch (\Exception $e) {
+        Log::error('[ZRA] reTrigger() failed', [
+            'DocNo'   => $docNo,
+            'message' => $e->getMessage(),
+            'trace'   => $e->getTraceAsString(),
+        ]);
+        return response()->json([
+    'error' => config('app.debug') ? 'Re-trigger failed: ' . $e->getMessage() : 'Re-trigger failed.',
+], 500);
     }
+}
+
 }

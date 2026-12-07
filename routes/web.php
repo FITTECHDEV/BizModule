@@ -2013,7 +2013,7 @@ Route::get('/debug-import-data', function () {
 Route::post('/webhooks/jimi/notifications', [JimiWebhookController::class, 'receiveNotification']);
 
 Route::get('/integrations/odoo/jobs/available', [TrackerController::class, 'getAvailableJobs'])
-    ->middleware(\App\Http\Middleware\VerifyOdooKey::class);
+    ->middleware(\App\Http\Middleware\VerifyOdooJobsKey::class);
 
 // Tracker routes (authenticated)
 Route::middleware(['auth'])

@@ -6,7 +6,6 @@ use Illuminate\Console\Command;
 use App\Models\KRABillingHeader;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\DB;
 use DateTime;
 use Throwable;
 
@@ -24,13 +23,6 @@ class EtimsInvoices extends Command
     {
         $invoiceId = $this->argument('invoiceId');
 
-        Log::info('[EtimsInvoices] Command started', [
-            'invoice_id_argument' => $invoiceId ?? 'all',
-            'started_at'           => now()->toDateTimeString(),
-        ]);
-
-        $startTime = microtime(true);
-
         try {
             $pendingInvoices = $this->fetchPendingInvoices($invoiceId);
         } catch (Throwable $e) {
@@ -42,12 +34,7 @@ class EtimsInvoices extends Command
             return 1;
         }
 
-        Log::info('[EtimsInvoices] Pending invoices fetched', [
-            'count' => $pendingInvoices->count(),
-        ]);
-
         if ($pendingInvoices->isEmpty()) {
-            Log::info('[EtimsInvoices] No pending invoices found. Exiting.');
             return 0;
         }
 
@@ -55,21 +42,15 @@ class EtimsInvoices extends Command
         $failureCount = 0;
 
         foreach ($pendingInvoices as $invoice) {
-            Log::info('[EtimsInvoices] Processing invoice', [
-                'invoice_id' => $invoice->ID,
-                'doc_no'     => $invoice->DocNo ?? null,
-            ]);
-
             $jsonData = json_decode($invoice->KRAJsonFile, true);
 
             if (!$jsonData) {
-                Log::error('[EtimsInvoices] Failed to decode KRAJsonFile', [
-                    'invoice_id'    => $invoice->ID,
-                    'doc_no'        => $invoice->DocNo ?? null,
-                    'json_error'    => json_last_error_msg(),
-                    'raw_payload'   => $invoice->KRAJsonFile,
-                ]);
                 $failureCount++;
+                Log::error('[EtimsInvoices] Failed to decode KRAJsonFile', [
+                    'invoice_id'  => $invoice->ID,
+                    'doc_no'      => $invoice->DocNo ?? null,
+                    'json_error'  => json_last_error_msg(),
+                ]);
                 continue;
             }
 
@@ -87,12 +68,14 @@ class EtimsInvoices extends Command
             }
         }
 
-        Log::info('[EtimsInvoices] Command finished', [
-            'total'         => $pendingInvoices->count(),
-            'success'       => $successCount,
-            'failed'        => $failureCount,
-            'duration_secs' => round(microtime(true) - $startTime, 2),
-        ]);
+        // Single summary log only when there was at least one success
+        if ($successCount > 0) {
+            Log::info('[EtimsInvoices] Command finished', [
+                'total'   => $pendingInvoices->count(),
+                'success' => $successCount,
+                'failed'  => $failureCount,
+            ]);
+        }
 
         return 0;
     }
@@ -112,26 +95,10 @@ class EtimsInvoices extends Command
         return $query->get();
     }
 
-    /**
-     * Submit invoice data to the KRA API.
-     *
-     * @param \App\Models\KRABillingHeader $invoice
-     * @param array $jsonData
-     * @return bool  true on success, false on failure
-     */
     protected function submitToApi($invoice, $jsonData)
     {
         $baseUrl = rtrim(env('KRA_BASE_URL'), '/');
         $url     = "{$baseUrl}/invoices";
-
-        Log::info('[EtimsInvoices] Submitting to KRA API', [
-            'invoice_id' => $invoice->ID,
-            'doc_no'     => $invoice->DocNo ?? null,
-            'url'        => $url,
-            'payload'    => $jsonData,
-        ]);
-
-        $requestStart = microtime(true);
 
         try {
             $response = Http::withBasicAuth(env('KRA_USERNAME'), env('KRA_PASSWORD'))
@@ -143,41 +110,19 @@ class EtimsInvoices extends Command
                 'doc_no'     => $invoice->DocNo ?? null,
                 'url'        => $url,
                 'exception'  => $e->getMessage(),
-                'trace'      => $e->getTraceAsString(),
             ]);
             return false;
         }
 
-        $durationMs = round((microtime(true) - $requestStart) * 1000, 2);
-        $rawBody    = $response->body();
+        $rawBody      = $response->body();
         $responseData = $response->json();
 
-        Log::info('[EtimsInvoices] KRA API response received', [
-            'invoice_id'   => $invoice->ID,
-            'doc_no'       => $invoice->DocNo ?? null,
-            'http_status'  => $response->status(),
-            'duration_ms'  => $durationMs,
-            'headers'      => $response->headers(),
-            'raw_body'     => $rawBody,
-            'json'         => $responseData,
-        ]);
-
         if (!$response->ok() || $response->status() !== 200) {
-            Log::warning('[EtimsInvoices] KRA API returned non-success status', [
-                'invoice_id'  => $invoice->ID,
-                'doc_no'      => $invoice->DocNo ?? null,
-                'http_status' => $response->status(),
-            ]);
             $this->handleFailedSubmission($invoice, $responseData, $rawBody);
             return false;
         }
 
         if (!is_array($responseData) || !isset($responseData['data'])) {
-            Log::error('[EtimsInvoices] KRA API response missing expected data block', [
-                'invoice_id' => $invoice->ID,
-                'doc_no'     => $invoice->DocNo ?? null,
-                'raw_body'   => $rawBody,
-            ]);
             $this->handleFailedSubmission($invoice, $responseData ?? [], $rawBody);
             return false;
         }
@@ -194,13 +139,7 @@ class EtimsInvoices extends Command
 
             if ($scuReceiptDate) {
                 $parsed = DateTime::createFromFormat('YmdHis', $scuReceiptDate);
-                if ($parsed === false) {
-                    Log::warning('[EtimsInvoices] Could not parse scuReceiptDate', [
-                        'invoice_id'      => $invoice->ID,
-                        'doc_no'          => $invoice->DocNo ?? null,
-                        'scuReceiptDate'  => $scuReceiptDate,
-                    ]);
-                } else {
+                if ($parsed !== false) {
                     $formattedDate = $parsed->format('Y-m-d H:i:s');
                 }
             }
@@ -218,20 +157,17 @@ class EtimsInvoices extends Command
             ]);
 
             Log::info('[EtimsInvoices] Invoice submitted successfully', [
-                'invoice_id'      => $invoice->ID,
-                'doc_no'          => $invoice->DocNo ?? null,
-                'kra_invoice_no'  => $responseData['data']['invoiceNo'] ?? null,
-                'scdc_id'         => $responseData['data']['scdcId']    ?? null,
-                'scu_receipt_no'  => $responseData['data']['scuReceiptNo'] ?? null,
-                'message'         => $responseData['message'] ?? null,
+                'invoice_id'     => $invoice->ID,
+                'doc_no'         => $invoice->DocNo ?? null,
+                'kra_invoice_no' => $responseData['data']['invoiceNo']    ?? null,
+                'scdc_id'        => $responseData['data']['scdcId']       ?? null,
+                'scu_receipt_no' => $responseData['data']['scuReceiptNo'] ?? null,
             ]);
         } catch (Throwable $e) {
             Log::error('[EtimsInvoices] Failed to persist successful submission', [
                 'invoice_id' => $invoice->ID,
                 'doc_no'     => $invoice->DocNo ?? null,
                 'exception'  => $e->getMessage(),
-                'trace'      => $e->getTraceAsString(),
-                'response'   => $responseData,
             ]);
         }
     }
@@ -251,17 +187,14 @@ class EtimsInvoices extends Command
                 'invoice_id' => $invoice->ID,
                 'doc_no'     => $invoice->DocNo ?? null,
                 'exception'  => $e->getMessage(),
-                'trace'      => $e->getTraceAsString(),
             ]);
         }
 
         Log::error('[EtimsInvoices] Invoice submission failed', [
-            'invoice_id'    => $invoice->ID,
-            'doc_no'        => $invoice->DocNo ?? null,
-            'status_code'   => $statusCode,
-            'message'       => $message,
-            'response_body' => $responseBody,
-            'parsed_json'   => $responseData,
+            'invoice_id'  => $invoice->ID,
+            'doc_no'      => $invoice->DocNo ?? null,
+            'status_code' => $statusCode,
+            'message'     => $message,
         ]);
     }
 }

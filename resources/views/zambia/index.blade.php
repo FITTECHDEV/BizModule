@@ -323,7 +323,10 @@
                 $.get(ZRA_URLS.retrigger(docNo), function(response) {
                     Swal.fire('Done', response[0].Status + ' : ' + response[0].Status_Remark, 'info');
                     getStats();
-                }).fail(() => Swal.fire('Error', 'Re-trigger request failed.', 'error'));
+                }).fail(xhr => {
+    const msg = xhr.responseJSON?.error || `Re-trigger request failed (HTTP ${xhr.status}).`;
+    Swal.fire('Error', msg, 'error');
+});
             }
         }
 

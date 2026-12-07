@@ -15,10 +15,10 @@ class JimiWebhookController extends Controller
             $msgType = $request->input('msgType');
             $data = json_decode($request->input('data'), true);
 
-            // Log::channel('jimi_notifications')->info('JIMI Notification Received', [
-            //     'msgType' => $msgType,
-            //     'data' => $data
-            // ]);
+            Log::channel('jimi_notifications')->info('JIMI Notification Received', [
+                'msgType' => $msgType,
+                'data' => $data
+            ]);
 
             if ($msgType === 'jimi.push.device.alarm') {
                 $this->handleAlarmNotification($data);
@@ -28,7 +28,6 @@ class JimiWebhookController extends Controller
                 'success' => true,
                 'message' => 'Notification received'
             ], 200);
-
         } catch (\Exception $e) {
             Log::channel('jimi_notifications')->error('JIMI Webhook Error: ' . $e->getMessage());
             return response()->json([
@@ -51,7 +50,9 @@ class JimiWebhookController extends Controller
 
             // Try to process immediately
             $this->processNotification($data);
+            // Inside handleAlarmNotification(), after the filter, after processNotification (or after store):
 
+            $this->forwardToOdoo($data);
         } catch (\Exception $e) {
             Log::channel('jimi_notifications')->error('Failed to handle notification', [
                 'imei' => $data['imei'] ?? 'missing',
@@ -146,7 +147,6 @@ class JimiWebhookController extends Controller
                 'name' => $data['alarmName'],
                 'sp_result' => $output
             ]);
-
         } catch (\Exception $e) {
             Log::channel('jimi_notifications')->error('Failed to process notification', [
                 'imei' => $data['imei'] ?? 'missing',
@@ -177,5 +177,47 @@ class JimiWebhookController extends Controller
         }
 
         Storage::disk('local')->put($filename, json_encode($notifications, JSON_PRETTY_PRINT));
+    }
+
+
+    private function forwardToOdoo(array $data): void
+    {
+        $odooUrl = rtrim(config('services.odoo.webhook_url'), '/') . '/trip/jimi/notification';
+        $apiKey  = config('services.odoo.webhook_key'); // optional but recommended
+
+        try {
+            $response = \Illuminate\Support\Facades\Http::timeout(10)
+                ->withHeaders(array_filter([
+                    'Content-Type' => 'application/json',
+                    'X-Api-Key'    => $apiKey,
+                ]))
+                ->post($odooUrl, [
+                    'data' => [
+                        'imei'           => $data['imei'] ?? null,
+                        'deviceName'     => $data['deviceName'] ?? null,
+                        'alarmType'      => $data['alarmType'] ?? null,
+                        'fenceAlertType' => $data['fenceAlertType'] ?? null,
+                        'alarmName'      => $data['alarmName'] ?? null,
+                        'fenceId'        => $data['fenceId'] ?? null,
+                        'lat'            => $data['lat'] ?? null,
+                        'lng'            => $data['lng'] ?? null,
+                        'alarmTime'      => $data['alarmTime'] ?? null,
+                    ],
+                ]);
+
+            if (!$response->successful()) {
+                Log::channel('jimi_notifications')->warning('Odoo forward failed', [
+                    'status' => $response->status(),
+                    'body'   => $response->body(),
+                    'imei'   => $data['imei'] ?? null,
+                ]);
+            }
+        } catch (\Exception $e) {
+            Log::channel('jimi_notifications')->error('Odoo forward exception', [
+                'imei'  => $data['imei'] ?? null,
+                'error' => $e->getMessage(),
+            ]);
+            // Do not rethrow – SP path must still succeed even if Odoo is down
+        }
     }
 }
