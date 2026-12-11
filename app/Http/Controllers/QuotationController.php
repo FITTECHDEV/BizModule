@@ -215,10 +215,7 @@ class QuotationController extends Controller
             $allQuoteNos = array_column($allRows, 'QuoteNo');
             $scmLookup = collect();
             if (!empty($allQuoteNos)) {
-                $scmLookup = DB::table('Quote_QuotationInfo')
-                    ->whereIn('QuoteNo', $allQuoteNos)
-                    ->get(['QuoteNo', 'QuoteStatus', 'SCMINTStatus'])
-                    ->keyBy('QuoteNo');
+                $scmLookup = $this->fetchQuoteLookup($allQuoteNos);
             }
 
             $spQuoteNos = array_column($allRows, 'QuoteNo');
@@ -255,22 +252,7 @@ class QuotationController extends Controller
 
             // Count quotations that have at least one office request
             $allQuoteNosForStats = array_column($allRows, 'QuoteNo');
-            $inProgressRequest = 0;
-            if (!empty($allQuoteNosForStats)) {
-                $quotationIds = DB::table('Quote_QuotationInfo')
-                    ->whereIn('QuoteNo', $allQuoteNosForStats)
-                    ->pluck('ID')
-                    ->toArray();
-
-                if (!empty($quotationIds)) {
-                    $inProgressRequest = DB::table('Quote_Quotation_RequestedQuote')
-                        ->whereIn('QuotationInfoID', $quotationIds)
-                        ->where('IsActive', 1)
-                        ->where('IsDeleted', 0)
-                        ->distinct('QuotationInfoID')
-                        ->count('QuotationInfoID');
-                }
-            }
+            $inProgressRequest = $this->countRequestedQuotations($allQuoteNosForStats);
 
             $total = $inProgress + $won + $completed + $failedInt + $failedProgress + $lostCanceled;
             $stats = [
@@ -288,22 +270,26 @@ class QuotationController extends Controller
             // Resolve QuoteNos that have office requests (only when needed)
             $requestQuoteNos = [];
             if ($cardFilter === 'in_progress_request') {
-                $allRowQuoteNos = array_column($allRows, 'QuoteNo');
-                $requestedIds = DB::table('Quote_Quotation_RequestedQuote')
-                    ->whereIn(
-                        'QuotationInfoID',
-                        DB::table('Quote_QuotationInfo')->whereIn('QuoteNo', $allRowQuoteNos)->pluck('ID'),
-                    )
-                    ->where('IsActive', 1)
-                    ->where('IsDeleted', 0)
-                    ->distinct('QuotationInfoID')
-                    ->pluck('QuotationInfoID')
-                    ->toArray();
+                $allRowQuoteNos = array_unique(array_column($allRows, 'QuoteNo'));
 
-                $requestQuoteNos = DB::table('Quote_QuotationInfo')
-                    ->whereIn('ID', $requestedIds)
-                    ->pluck('QuoteNo')
-                    ->toArray();
+                $quotationInfoIds = collect($allRowQuoteNos)->chunk(self::WHERE_IN_CHUNK_SIZE)
+                    ->flatMap(fn ($chunk) => DB::table('Quote_QuotationInfo')
+                        ->whereIn('QuoteNo', $chunk->values()->all())->pluck('ID'));
+
+                $requestedIds = $quotationInfoIds->chunk(self::WHERE_IN_CHUNK_SIZE)
+                    ->flatMap(fn ($chunk) => DB::table('Quote_Quotation_RequestedQuote')
+                        ->whereIn('QuotationInfoID', $chunk->values()->all())
+                        ->where('IsActive', 1)
+                        ->where('IsDeleted', 0)
+                        ->pluck('QuotationInfoID'))
+                    ->unique()
+                    ->values()
+                    ->all();
+
+                $requestQuoteNos = collect($requestedIds)->chunk(self::WHERE_IN_CHUNK_SIZE)
+                    ->flatMap(fn ($chunk) => DB::table('Quote_QuotationInfo')
+                        ->whereIn('ID', $chunk->values()->all())->pluck('QuoteNo'))
+                    ->all();
             }
 
             $activeRows = match ($cardFilter) {
@@ -653,10 +639,7 @@ class QuotationController extends Controller
         $quoteNos = array_column($allRows, 'QuoteNo');
         $scmLookup = collect();
         if (!empty($quoteNos)) {
-            $scmLookup = DB::table('Quote_QuotationInfo')
-                ->whereIn('QuoteNo', $quoteNos)
-                ->get(['QuoteNo', 'QuoteStatus', 'SCMINTStatus'])
-                ->keyBy('QuoteNo');
+            $scmLookup = $this->fetchQuoteLookup($quoteNos);
         }
 
         $inProgress = $won = $completed = $failedInt = 0;
@@ -683,19 +666,7 @@ class QuotationController extends Controller
         $total = $inProgress + $won + $completed + $failedInt + $failedProgress + $lostCanceled;
 
         // Count quotations that have at least one office request
-        $inProgressRequest = 0;
-        if (!empty($quoteNos)) {
-            $quotationIds = DB::table('Quote_QuotationInfo')->whereIn('QuoteNo', $quoteNos)->pluck('ID')->toArray();
-
-            if (!empty($quotationIds)) {
-                $inProgressRequest = DB::table('Quote_Quotation_RequestedQuote')
-                    ->whereIn('QuotationInfoID', $quotationIds)
-                    ->where('IsActive', 1)
-                    ->where('IsDeleted', 0)
-                    ->distinct('QuotationInfoID')
-                    ->count('QuotationInfoID');
-            }
-        }
+        $inProgressRequest = $this->countRequestedQuotations($quoteNos);
 
         return response()->json([
             'total' => $total,
@@ -787,8 +758,8 @@ class QuotationController extends Controller
             $dbRecords = collect();
 
             if (!empty($quoteNos)) {
-                $dbRecords = DB::table('Quote_QuotationInfo')
-                    ->whereIn('QuoteNo', $quoteNos)
+                $dbRecords = $this->getInChunks($quoteNos, fn (array $chunk) => DB::table('Quote_QuotationInfo')
+                    ->whereIn('QuoteNo', $chunk)
                     ->get([
                         'ID',
                         'QuoteNo',
@@ -800,7 +771,7 @@ class QuotationController extends Controller
                         'SCMINTStatus',
                         'QuoteStatusDescription',
                         'CreatedOn',
-                    ])
+                    ]))
                     ->keyBy('QuoteNo');
             }
 
@@ -1052,10 +1023,7 @@ class QuotationController extends Controller
         $scmLookup = collect();
 
         if (!empty($quoteNos)) {
-            $scmLookup = DB::table('Quote_QuotationInfo')
-                ->whereIn('QuoteNo', $quoteNos)
-                ->get(['QuoteNo', 'QuoteStatus', 'SCMINTStatus'])
-                ->keyBy('QuoteNo');
+            $scmLookup = $this->fetchQuoteLookup($quoteNos);
         }
 
         $inProgress = $won = $completed = $failedInt = 0;
@@ -1195,10 +1163,10 @@ class QuotationController extends Controller
         }
 
         // ── Step 3: Find valid QuoteNos using DB (authoritative mapping) ──────
-        $validQuoteNos = DB::table('Quote_QuotationInfo')
-            ->whereIn('QuoteNo', $quoteNos)
+        $validQuoteNos = $this->getInChunks($quoteNos, fn (array $chunk) => DB::table('Quote_QuotationInfo')
+            ->whereIn('QuoteNo', $chunk)
             ->whereIn('teamid', $allowedTeamCodes)
-            ->pluck('QuoteNo')
+            ->pluck('QuoteNo'))
             ->flip()
             ->toArray();
 
@@ -1221,10 +1189,10 @@ class QuotationController extends Controller
                 ->value('TeamCode');
 
             if ($filterTeamCode) {
-                $filterQuoteNos = DB::table('Quote_QuotationInfo')
-                    ->whereIn('QuoteNo', array_column($scoped, 'QuoteNo'))
+                $filterQuoteNos = $this->getInChunks(array_column($scoped, 'QuoteNo'), fn (array $chunk) => DB::table('Quote_QuotationInfo')
+                    ->whereIn('QuoteNo', $chunk)
                     ->where('teamid', $filterTeamCode)
-                    ->pluck('QuoteNo')
+                    ->pluck('QuoteNo'))
                     ->flip()
                     ->toArray();
 
@@ -1953,6 +1921,40 @@ class QuotationController extends Controller
             'offices' => $offices->values(),
         ]);
     }
+
+    private const WHERE_IN_CHUNK_SIZE = 1000; // SQL Server caps a request at 2100 bound parameters
+
+    // SQL Server rejects requests over 2100 parameters, so large IN lists are split.
+    private function getInChunks(array $values, callable $query): \Illuminate\Support\Collection
+    {
+        return collect($values)->unique()->chunk(self::WHERE_IN_CHUNK_SIZE)
+            ->flatMap(fn ($chunk) => $query($chunk->values()->all()));
+    }
+
+    private function countRequestedQuotations(array $quoteNos): int
+    {
+        $quotationIds = $this->getInChunks($quoteNos, fn (array $chunk) => DB::table('Quote_QuotationInfo')
+            ->whereIn('QuoteNo', $chunk)->pluck('ID'));
+
+        return $this->getInChunks($quotationIds->all(), fn (array $chunk) => DB::table('Quote_Quotation_RequestedQuote')
+            ->whereIn('QuotationInfoID', $chunk)
+            ->where('IsActive', 1)
+            ->where('IsDeleted', 0)
+            ->pluck('QuotationInfoID'))
+            ->unique()
+            ->count();
+    }
+
+    private function fetchQuoteLookup(array $quoteNos): \Illuminate\Support\Collection
+    {
+        return collect(array_unique($quoteNos))
+            ->chunk(self::WHERE_IN_CHUNK_SIZE)
+            ->flatMap(fn ($chunk) => DB::table('Quote_QuotationInfo')
+                ->whereIn('QuoteNo', $chunk->values()->all())
+                ->get(['QuoteNo', 'QuoteStatus', 'SCMINTStatus']))
+            ->keyBy('QuoteNo');
+    }
+    
 
     public function resolveAllowedOfficeCodesViaSP(): \Illuminate\Support\Collection
     {
@@ -8749,7 +8751,8 @@ class QuotationController extends Controller
         $dbMap = collect();
 
         if (!empty($quoteNos)) {
-            $dbMap = DB::table('Quote_QuotationInfo')->whereIn('QuoteNo', $quoteNos)->pluck('ID', 'QuoteNo');
+            $dbMap = $this->getInChunks($quoteNos, fn (array $chunk) => DB::table('Quote_QuotationInfo')
+                ->whereIn('QuoteNo', $chunk)->pluck('ID', 'QuoteNo'));
         }
 
         $data = array_map(
